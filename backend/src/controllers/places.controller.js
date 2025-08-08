@@ -459,12 +459,18 @@ const createPlace = async (req, res, next) => {
     return next(error);
   }
 
+  if (image?.url && image.url.startsWith("http://")) {
+    image.url = image.url.replace(/^http:\/\//i, "https://");
+  }
+
   const newPlace = new Place({
     title,
     description,
-    image: image.url
-      ? image.url
-      : "https://i.ibb.co/nqyC2z7B/default-image-placeholder.webp",
+    // image: image.url
+    //   ? image.url
+    //   : "https://i.ibb.co/nqyC2z7B/default-image-placeholder.webp",
+    image:
+      image?.url || "https://i.ibb.co/nqyC2z7B/default-image-placeholder.webp",
     address,
     location: coordinates, // cooridinates = { lat: Num, lng: -Num }
     // creator,

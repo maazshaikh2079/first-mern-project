@@ -243,12 +243,17 @@ const signupUser = async (req, res, next) => {
     return next(error);
   }
 
+  if (pfp?.url && pfp.url.startsWith("http://")) {
+    pfp.url = pfp.url.replace(/^http:\/\//i, "https://");
+  }
+
   const newUser = new User({
     name,
     // pfp: image || (!image && "https://i.ibb.co/VpwB5Hx3/default-avatar.webp"),
     // pfp: "https://i.ibb.co/VpwB5Hx3/default-avatar.webp",
     // pfp: "http://localhost:5000/" + req.file.path,
-    pfp: pfp.url ? pfp.url : "https://i.ibb.co/VpwB5Hx3/default-avatar.webp",
+    // pfp: pfp.url ? pfp.url : "https://i.ibb.co/VpwB5Hx3/default-avatar.webp",
+    pfp: pfp?.url || "https://i.ibb.co/VpwB5Hx3/default-avatar.webp",
     email,
     password: hashedPassword,
     places: [],
