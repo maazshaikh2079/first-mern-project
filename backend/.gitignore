@@ -2,6 +2,7 @@ node_modules
 .vscode
 .env
 nodemon.json
+app-old.js
 
 # Logs
 logs
