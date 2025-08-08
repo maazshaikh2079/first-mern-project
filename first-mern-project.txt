@@ -1,0 +1,65 @@
+JWT
+
+initial way :-
+
+check-auth.middleware.js
+->
+users.controller.js - signupUser() / loginUser()
+->
+Auth.jsx - authSubmitHandler() - if(login mode) else (signup mode)
+->
+auth-context.js - AuthContext({})
+->
+NewPlace.jsx - placeSubmitHandler()
+->
+places.routes.js - router.use(verifyJwt)
+->
+check-auth.middleware.js - verifyJwt()
+->
+places.routes.js - router.post("/", fileUpload, [validation...], createPlace)
+->
+places.controller.js - createPlace() - response sent ->
+->
+NewPlace.jsx - placeSubmitHandler()
+
+
+// TODO:  the above for createPlace(), updatePlace() and deletePlace() of
+places.controller.js
+
+
+* place creation
+->
+NewPlace.jsx - placeSubmitHandler() - POST request sent ->
+->
+...
+->
+places.controller.js - createPlace() - response sent ->
+->
+NewPlace.jsx - placeSubmitHandler()
+
+
+* place updation
+->
+...
+
+
+* place deletion
+->
+...
+
+
+________________________________
+
+To learn:-
+useReducer (formReducer)
+useCallback
+useEffect
+useRef
+AbortController() (httpAbortController)
+setTimeout and clearTimeout with react (auto-logout)
+
+cloudinary
+access Token & refresh Token
+mongodb Aggregation pipe line
+
+#
